@@ -20,7 +20,7 @@ body.home {
   background: #000;
 }
 
-#earth-canvas {
+#bg-canvas {
   position: fixed;
   inset: 0;
   width: 100vw;
