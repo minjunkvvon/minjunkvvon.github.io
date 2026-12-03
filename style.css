@@ -84,13 +84,6 @@ body.home {
               text-shadow 0.6s ease;
 }
 
-.node-sub {
-  font-size: clamp(11px, 1.2vw, 13px);
-  color: var(--muted);
-  font-style: italic;
-  line-height: 1;
-  transition: color 0.6s ease, letter-spacing 0.8s cubic-bezier(.22,.61,.36,1);
-}
 
 /* Coordinates mirror the SVG anchor points (out of 900 × 640). */
 .node-tl { left: 25%;  top: 23.4%; }   /* 225,150 */
@@ -106,16 +99,11 @@ body.home {
     letter-spacing: 0.18em;
     text-shadow: 0 0 18px rgba(150,190,255,0.85), 0 0 4px rgba(255,255,255,0.6);
   }
-  .node:hover .node-sub {
-    letter-spacing: 0.06em;
-    color: rgba(174,200,255,0.7);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .node-label, .node-sub { transition: none; }
+  .node-label { transition: none; }
   .node:hover .node-label { letter-spacing: normal; }
-  .node:hover .node-sub { letter-spacing: normal; }
 }
 
 .name {
@@ -406,6 +394,18 @@ body.page > *:not(#bg-canvas) {
   font-weight: 500;
 }
 
+/* Several entries stacked inside one section (e.g. Research Experience). */
+.about-entry + .about-entry {
+  margin-top: 2.2rem;
+}
+.about-entry-desc {
+  margin-top: 0.75rem;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.72);
+  text-shadow: 0 0 10px rgba(0,0,0,0.85);
+}
+
 .about-tags {
   list-style: none;
   display: flex;
@@ -513,7 +513,6 @@ body.page > *:not(#bg-canvas) {
 /* Mobile: shrink the hub gracefully but keep the geometry */
 @media (max-width: 520px) {
   .node-label { font-size: 15px; }
-  .node-sub { font-size: 10px; }
   .name-en { font-size: 24px; }
   .name-ko { font-size: 15px; }
   .copyright { font-size: 11px; }
