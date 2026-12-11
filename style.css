@@ -54,8 +54,8 @@ body.home {
 
 .hub {
   position: relative;
-  width: min(900px, 100%);
-  aspect-ratio: 900 / 640;
+  width: min(1280px, 100%);
+  aspect-ratio: 1280 / 620;
 }
 
 .hub-svg {
@@ -78,32 +78,33 @@ body.home {
 }
 
 .node-label {
-  font-size: clamp(18px, 2.4vw, 24px);
+  font-size: clamp(18px, 2.2vw, 24px);
   line-height: 1;
-  transition: letter-spacing 0.8s cubic-bezier(.22,.61,.36,1),
-              text-shadow 0.6s ease;
+}
+
+/* Plain page name under the stylised one, so the nav is actually legible. */
+.node-sub {
+  font-size: clamp(11px, 1.05vw, 13px);
+  line-height: 1;
+  margin-top: 5px;
+  color: var(--muted);
 }
 
 
-/* Coordinates mirror the SVG anchor points (out of 900 × 640). */
-.node-tl { left: 25%;  top: 23.4%; }   /* 225,150 */
-.node-tr { left: 75%;  top: 23.4%; }   /* 675,150 */
-.node-bl { left: 25%;  top: 71.9%; }   /* 225,460 */
-.node-br { left: 75%;  top: 71.9%; }   /* 675,460 */
+/* Coordinates mirror the SVG anchor points (out of 1280 × 620). */
+.node-tl { left: 17.97%; top: 24.2%; }   /* 230,150 */
+.node-tr { left: 82.03%; top: 24.2%; }   /* 1050,150 */
+.node-bl { left: 17.97%; top: 74.2%; }   /* 230,460 */
+.node-br { left: 82.03%; top: 74.2%; }   /* 1050,460 */
 
-/* Hover: signal bloom (luminous halo) + a gentle letter-spacing expansion,
-   like the label coming into focus. Guarded for hover-capable devices, and
-   disabled under reduced-motion. */
+/* Hover: a plain underline. No glow, no movement. */
 @media (hover: hover) {
   .node:hover .node-label {
-    letter-spacing: 0.18em;
-    text-shadow: 0 0 18px rgba(150,190,255,0.85), 0 0 4px rgba(255,255,255,0.6);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .node-label { transition: none; }
-  .node:hover .node-label { letter-spacing: normal; }
+  .node:hover .node-sub { color: #fff; }
 }
 
 .name {
@@ -167,22 +168,14 @@ body.page > *:not(#bg-canvas) {
   font-size: clamp(22px, 3.4vw, 30px);
   font-weight: 500;
   text-shadow: 0 0 16px rgba(0,0,0,0.9);
-  transition: letter-spacing 0.8s cubic-bezier(.22,.61,.36,1),
-              text-shadow 0.6s ease;
 }
 
 @media (hover: hover) {
   .page-header .home-link:hover {
-    letter-spacing: 0.12em;
-    text-shadow: 0 0 16px rgba(0,0,0,0.9),
-                 0 0 18px rgba(150,190,255,0.85),
-                 0 0 4px rgba(255,255,255,0.6);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 7px;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-header .home-link { transition: none; }
-  .page-header .home-link:hover { letter-spacing: normal; }
 }
 
 .page-header .home-link .ko {
@@ -211,6 +204,13 @@ body.page > *:not(#bg-canvas) {
   border-right: 1px solid rgba(255,255,255,0.7);
   border-bottom: 1px solid rgba(255,255,255,0.7);
   transform: translateX(-50%) rotate(45deg);
+}
+
+.page-header .page-subtitle {
+  margin-top: 0.6rem;
+  font-size: 14px;
+  color: var(--muted);
+  text-shadow: 0 0 10px rgba(0,0,0,0.9);
 }
 
 .page-header .page-title {
@@ -321,15 +321,11 @@ body.page > *:not(#bg-canvas) {
 
 @media (hover: hover) {
   .platform-link:hover {
-    border-color: rgba(150,190,255,0.5);
-    background: rgba(150,190,255,0.04);
-    box-shadow: 0 0 24px rgba(150,190,255,0.12);
-  }
-  .platform-link:hover .platform-name {
-    text-shadow: 0 0 16px rgba(150,190,255,0.7);
+    border-color: rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.04);
   }
   .platform-link:hover .platform-handle {
-    color: rgba(174,200,255,0.7);
+    color: rgba(255,255,255,0.75);
   }
 }
 
@@ -425,8 +421,8 @@ body.page > *:not(#bg-canvas) {
 }
 @media (hover: hover) {
   .about-tags li:hover {
-    border-color: rgba(150,190,255,0.5);
-    color: rgba(200,220,255,0.95);
+    border-color: rgba(255,255,255,0.45);
+    color: #fff;
   }
 }
 
@@ -505,8 +501,8 @@ body.page > *:not(#bg-canvas) {
 }
 @media (hover: hover) {
   .project-tags li:hover {
-    border-color: rgba(150,190,255,0.5);
-    color: rgba(200,220,255,0.95);
+    border-color: rgba(255,255,255,0.45);
+    color: #fff;
   }
 }
 
